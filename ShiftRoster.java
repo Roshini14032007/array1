@@ -1,0 +1,33 @@
+import java.util.Arrays;
+import java.util.List;
+
+class ShiftRoster {
+
+    public static List<String> resetShiftRoster(
+            String[] roster, String defaultRole) {
+
+        Arrays.fill(roster, defaultRole);
+
+        return Arrays.asList(roster);
+    }
+
+    public static void main(String[] args) {
+
+        String[] roster = {"Manager", "Worker", "Supervisor"};
+
+        List<String> list = resetShiftRoster(roster, "OPEN");
+
+        System.out.println("Updated List: " + list);
+
+        list.set(1, "ADMIN");
+
+        System.out.println("After Modification: " +
+                Arrays.toString(roster));
+
+        try {
+            list.add("WORKER");
+        } catch (UnsupportedOperationException e) {
+            System.out.println("Add operation is not allowed");
+        }
+    }
+}
